@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.mapper.StudentMapper">
+
+  <select id="selectStudent" resultType="org.example.pojo.Student">
+    select s.*, c.name as className
+    from student s
+    left join clazz c on s.clazz_id = c.id
+    <where>
+      <if test="name != null and name != ''">
+        s.name = #{name}
+      </if>
+      <if test="degree != null and degree != ''">
+        and s.degree = #{degree}
+      </if>
+      <if test="clazzId != null and clazzId != ''">
+        and s.clazz_id = #{clazzId}
+      </if>
+    </where>
+  </select>
+
+
+
+</mapper>
